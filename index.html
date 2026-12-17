@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Optimal Outlet — Premium Solar Energy, Johannesburg</title>
+<meta name="description" content="Optimal Outlet designs and installs premium solar and battery backup systems in Johannesburg. Rated 5.0 by our clients." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0a0d14;
+    --ink-2:#111622;
+    --ink-3:#1a2131;
+    --gold:#e8b86a;
+    --gold-2:#f6d9a4;
+    --gold-deep:#b8823a;
+    --cream:#f5efe4;
+    --muted:#9aa3b5;
+    --line:rgba(232,184,106,.18);
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Manrope", system-ui, sans-serif;
+    --sky-top:#05070f; --sky-mid:#0c1430; --sky-bot:#1c2447;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:auto}
+  html,body{max-width:100%;overflow-x:clip}
+  body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased}
+  body.loading{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:var(--ink)}
+  img,svg{display:block}
+
+  /* ---------- Cursor ---------- */
+  .cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%)}
+  .cursor{width:38px;height:38px;border:1px solid rgba(232,184,106,.6);transition:width .3s,height .3s,background .3s,border-color .3s}
+  .cursor-dot{width:5px;height:5px;background:var(--gold)}
+  .cursor.hover{width:70px;height:70px;background:rgba(232,184,106,.12);border-color:var(--gold)}
+  @media (hover:none){.cursor,.cursor-dot{display:none}}
+
+  /* ---------- Preloader ---------- */
+  .preloader{position:fixed;inset:0;z-index:1000;background:var(--ink);display:grid;place-items:center;overflow:hidden}
+  .pre-inner{position:relative;width:260px;height:160px;overflow:hidden}
+  .pre-sun{position:absolute;left:50%;bottom:-80px;width:110px;height:110px;margin-left:-55px;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%,#fff6dc 0%,#ffd27a 35%,#f0953a 70%,#c85a26 100%);box-shadow:0 0 80px 20px rgba(255,170,70,.45)}
+  .pre-line{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .pre-word{position:absolute;bottom:-40px;left:0;right:0;text-align:center;font-family:var(--serif);letter-spacing:.5em;font-size:13px;color:var(--gold-2);text-transform:uppercase}
+  .pre-count{position:absolute;right:40px;bottom:30px;font-family:var(--serif);font-size:64px;font-weight:300;color:rgba(245,239,228,.15)}
+
+  /* ---------- Nav ---------- */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:26px 5vw;transition:padding .4s,background .4s,backdrop-filter .4s}
+  .nav.scrolled{padding:16px 5vw;background:rgba(10,13,20,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .logo{white-space:nowrap;display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:24px;letter-spacing:.04em}
+  .logo-mark{width:34px;height:34px}
+  .logo b{font-weight:600;color:var(--gold-2)}
+  .nav-links{display:flex;gap:clamp(18px,2.4vw,38px);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+  .nav-links a{position:relative;opacity:.82;transition:opacity .3s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+  .nav-links a:hover{opacity:1}
+  .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:15px 30px;border-radius:100px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer;border:none;font-family:var(--sans);position:relative;overflow:hidden;will-change:transform}
+  .btn-gold{background:linear-gradient(120deg,var(--gold-2),var(--gold) 50%,var(--gold-deep));color:var(--ink)}
+  .btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(245,239,228,.35)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+  .btn span.arrow{display:inline-block;transition:transform .4s}
+  .btn:hover span.arrow{transform:translateX(5px)}
+  .menu-btn{display:none;background:none;border:none;color:var(--cream);font-size:13px;letter-spacing:.2em}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;height:100vh;min-height:680px;overflow:hidden;
+    background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 55%,var(--sky-bot) 100%)}
+  .stars{position:absolute;inset:0;pointer-events:none}
+  .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff}
+  .sun-wrap{position:absolute;left:0;top:0;width:0;height:0;z-index:2}
+  .sun{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;
+    background:radial-gradient(circle,#fffbea 0%,#ffe6a6 38%,#ffb45a 72%,#ff8a3d 100%)}
+  .sun-glow{position:absolute;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,200,120,.55) 0%,rgba(255,150,80,.18) 30%,transparent 62%);pointer-events:none}
+  .sun-rays{position:absolute;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;
+    background:repeating-conic-gradient(from 0deg,rgba(255,230,170,.16) 0deg 3deg,transparent 3deg 15deg);
+    -webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%);animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .moon{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;z-index:2;
+    background:radial-gradient(circle at 35% 35%,#fdfcf5,#d9dce6 60%,#a8aec0);box-shadow:0 0 60px 12px rgba(200,215,255,.25)}
+  .moon::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:rgba(150,155,175,.35);top:38px;left:18px;box-shadow:22px -16px 0 -3px rgba(150,155,175,.3)}
+  .clouds{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .cloud{position:absolute;border-radius:100px;filter:blur(18px);opacity:.55}
+  .horizon-haze{position:absolute;left:0;right:0;bottom:22%;height:30%;z-index:3;pointer-events:none;
+    background:radial-gradient(ellipse at var(--haze-x,50%) 100%,var(--haze,rgba(255,140,70,.5)) 0%,transparent 60%)}
+  .landscape{position:absolute;left:0;right:0;bottom:-2px;z-index:4;height:46%}
+  .landscape svg{position:absolute;inset:0;width:100%;height:100%}
+  .hero-content{position:absolute;z-index:6;left:5vw;right:5vw;top:clamp(120px,20vh,220px);max-width:900px}
+  .eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-2)}
+  .eyebrow::before{content:"";width:42px;height:1px;background:var(--gold)}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(52px,8.4vw,132px);line-height:.95;letter-spacing:-.02em;margin:26px 0 28px}
+  .hero h1 em{font-style:italic;color:var(--gold-2)}
+  .line-mask{display:block;overflow:hidden;padding-bottom:.06em}
+  .line-mask>span{display:inline-block}
+  .hero p.lead{max-width:520px;font-size:17px;line-height:1.75;color:rgba(245,239,228,.82)}
+  .hero-ctas{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
+  .rating-chip{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-size:13px;color:rgba(245,239,228,.8)}
+  .stars-row{color:var(--gold);letter-spacing:3px}
+
+  .daybar{position:absolute;z-index:7;right:5vw;bottom:5vh;width:340px;padding:20px 22px;border-radius:20px;
+    background:rgba(10,13,20,.42);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1)}
+  .daybar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .daybar .time{font-family:var(--serif);font-size:34px;font-weight:400}
+  .daybar .phase{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2)}
+  .gen{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+  .gen b{color:var(--cream);font-weight:600}
+  .gen-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:16px}
+  .gen-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold-2))}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:rgba(255,255,255,.2);outline:none;border-radius:2px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 0 0 6px rgba(232,184,106,.2)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border:none;border-radius:50%;background:var(--gold);cursor:pointer}
+  .day-btns{display:flex;gap:8px;margin-top:16px}
+  .day-btns button{flex:1;padding:9px 0;border-radius:100px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--cream);font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+  .day-btns button:hover,.day-btns button.active{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .scroll-cue{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:3vh;flex-direction:column;display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,239,228,.7)}
+  .scroll-cue .track{width:1px;height:56px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+  .scroll-cue .track::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:drop 2s infinite}
+  @keyframes drop{to{top:100%}}
+
+  /* ---------- Generic sections ---------- */
+  section{position:relative}
+  .wrap{padding:0 5vw;max-width:1500px;margin:0 auto}
+  .sec{padding:150px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:80px;flex-wrap:wrap}
+  .h2{font-family:var(--serif);font-weight:300;font-size:clamp(42px,5.6vw,88px);line-height:1;letter-spacing:-.015em}
+  .h2 em{font-style:italic;color:var(--gold-2)}
+  .sec-head p{max-width:420px;color:var(--muted);line-height:1.8}
+  .word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+  .word>span{display:inline-block}
+
+  /* Marquee */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;overflow:hidden;white-space:nowrap;background:var(--ink)}
+  .marquee-track{display:inline-flex;gap:60px;font-family:var(--serif);font-size:38px;font-style:italic;font-weight:300;color:rgba(245,239,228,.55)}
+  .marquee-track span{display:inline-flex;align-items:center;gap:60px}
+  .marquee-track span::after{content:"✦";font-style:normal;font-size:18px;color:var(--gold)}
+
+  /* About / Statement */
+  .statement{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.8vw,58px);line-height:1.25;max-width:1200px}
+  .statement .w{opacity:.14;transition:none}
+  .statement em{color:var(--gold-2)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:120px;align-items:center}
+  .about-visual{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:linear-gradient(170deg,#ffcf8a 0%,#ee8a4f 35%,#5a3a5e 70%,#1b1f3b 100%)}
+  .about-visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .about-badge{position:absolute;left:28px;bottom:28px;padding:18px 22px;border-radius:18px;background:rgba(10,13,20,.6);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12)}
+  .about-badge b{font-family:var(--serif);font-size:44px;font-weight:400;color:var(--gold-2);display:block;line-height:1}
+  .about-badge small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .about-copy h3{font-family:var(--serif);font-weight:300;font-size:46px;line-height:1.1;margin-bottom:26px}
+  .about-copy p{color:var(--muted);line-height:1.85;margin-bottom:20px}
+  .ticks{list-style:none;margin-top:34px;display:grid;gap:16px}
+  .ticks li{display:flex;gap:16px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .ticks li i{font-style:normal;color:var(--gold);font-family:var(--serif);font-size:20px;min-width:30px}
+
+  /* Services horizontal */
+  .services{background:var(--ink-2);overflow:hidden}
+  .services-pin{height:100vh;display:flex;flex-direction:column;justify-content:center}
+  .services-top{padding:0 5vw;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px}
+  .services-progress{width:220px;height:1px;background:rgba(255,255,255,.12);position:relative}
+  .services-progress i{position:absolute;left:0;top:0;height:1px;width:0;background:var(--gold)}
+  .h-track{display:flex;gap:30px;padding-left:5vw;width:max-content}
+  .card{width:min(440px,80vw);min-height:min(540px,62vh);gap:28px;flex-shrink:0;border-radius:28px;padding:40px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,var(--ink-3),var(--ink));border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;justify-content:space-between;transition:border-color .5s}
+  .card:hover{border-color:rgba(232,184,106,.45)}
+  .card::before{content:"";position:absolute;width:380px;height:380px;right:-140px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(232,184,106,.22),transparent 65%);transition:transform .8s}
+  .card:hover::before{transform:scale(1.4)}
+  .card .num{font-family:var(--serif);font-size:16px;color:var(--gold);letter-spacing:.2em}
+  .card .icon{width:64px;height:64px;margin:24px 0}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.05;margin-bottom:18px}
+  .card p{color:var(--muted);line-height:1.75;font-size:15px}
+  .card .tag{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .card .tag span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:100px;border:1px solid var(--line);color:var(--gold-2)}
+  .card.end{background:linear-gradient(150deg,var(--gold-2),var(--gold) 45%,var(--gold-deep));color:var(--ink);justify-content:center;gap:24px}
+  .card.end h3{font-size:52px}
+  .card.end p{color:rgba(10,13,20,.75)}
+  .card.end::before{display:none}
+
+  /* Process */
+  .process-wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:80px}
+  .process-sticky{position:sticky;top:20vh;height:fit-content;align-self:start}
+  .process-steps{position:relative;padding-left:60px}
+  .process-line{position:absolute;left:14px;top:0;bottom:0;width:2px}
+  .process-line svg{width:2px;height:100%}
+  .step{padding:0 0 110px;position:relative}
+  .step:last-child{padding-bottom:0}
+  .step .dot{position:absolute;left:-54px;top:6px;width:18px;height:18px;border-radius:50%;border:1px solid var(--gold);background:var(--ink)}
+  .step .dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .5s}
+  .step.on .dot::after{transform:scale(1)}
+  .step small{font-size:12px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+  .step h4{font-family:var(--serif);font-weight:400;font-size:40px;margin:12px 0 14px}
+  .step p{color:var(--muted);line-height:1.8;max-width:460px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:60px 30px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat b{font-family:var(--serif);font-weight:300;font-size:clamp(54px,6vw,92px);line-height:1;color:var(--gold-2);display:block}
+  .stat>span{display:block;margin-top:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+  /* Calculator */
+  .calc{background:radial-gradient(ellipse at 80% 0%,rgba(232,184,106,.14),transparent 55%),var(--ink-2)}
+  .calc-box{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:32px;overflow:hidden;border:1px solid var(--line)}
+  .calc-in{padding:60px;background:rgba(255,255,255,.02)}
+  .calc-out{padding:60px;background:linear-gradient(160deg,#16110a,#0d0b08);position:relative;overflow:hidden}
+  .calc-out::before{content:"";position:absolute;width:500px;height:500px;right:-200px;bottom:-250px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,90,.35),transparent 65%)}
+  .field{margin-bottom:42px}
+  .field label{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .field label b{font-family:var(--serif);font-size:30px;font-weight:400;color:var(--cream);letter-spacing:0;text-transform:none}
+  .seg{display:flex;gap:10px;flex-wrap:wrap}
+  .seg button{padding:12px 20px;border-radius:100px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--cream);font-family:var(--sans);font-size:13px;cursor:pointer;transition:all .3s}
+  .seg button.active{background:var(--cream);color:var(--ink)}
+  .out-row{position:relative;padding:22px 0;border-bottom:1px solid rgba(232,184,106,.15)}
+  .out-row small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .out-row b{display:block;font-family:var(--serif);font-weight:300;font-size:56px;line-height:1.1;color:var(--gold-2)}
+  .out-note{position:relative;margin-top:26px;font-size:12px;line-height:1.7;color:rgba(154,163,181,.8)}
+
+  /* Testimonials */
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .review{padding:46px 40px;border-radius:28px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(170deg,rgba(255,255,255,.035),transparent);position:relative;transform-style:preserve-3d;will-change:transform}
+  .review .q{font-family:var(--serif);font-size:110px;line-height:.6;color:var(--gold);opacity:.5;height:46px}
+  .review p{font-family:var(--serif);font-size:25px;font-weight:300;line-height:1.45;margin:10px 0 36px}
+  .review .who{display:flex;align-items:center;gap:14px;padding-top:24px;border-top:1px solid var(--line)}
+  .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-2),var(--gold-deep));color:var(--ink);font-weight:700;font-size:15px}
+  .who b{display:block;font-weight:600;font-size:15px}
+  .who small{color:var(--muted);font-size:12px}
+  .big-rating{display:flex;align-items:center;gap:30px}
+  .big-rating b{font-family:var(--serif);font-size:110px;font-weight:300;line-height:1;color:var(--gold-2)}
+  .big-rating div{color:var(--muted);font-size:14px;line-height:1.7}
+
+  /* CTA / Contact */
+  .cta{min-height:100vh;display:flex;align-items:center;overflow:hidden;
+    background:linear-gradient(180deg,var(--ink) 0%,#1a1630 35%,#5b3150 60%,#d9744a 85%,#f3b46a 100%)}
+  .cta-sun{position:absolute;left:50%;bottom:-260px;width:520px;height:520px;margin-left:-260px;border-radius:50%;
+    background:radial-gradient(circle,#fff6d6 0%,#ffd07a 40%,#ff9a48 75%,#e8673a 100%);box-shadow:0 0 200px 60px rgba(255,160,80,.45)}
+  .cta-inner{position:relative;z-index:2;width:100%;text-align:center}
+  .cta h2{font-family:var(--serif);font-weight:300;font-size:clamp(56px,9vw,150px);line-height:.92;letter-spacing:-.02em}
+  .cta h2 em{font-style:italic}
+  .cta p{max-width:560px;margin:30px auto 44px;line-height:1.8;color:rgba(245,239,228,.85)}
+  .cta-actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+  .btn-dark{background:var(--ink);color:var(--cream)}
+
+  .contact{background:var(--ink);padding:120px 0 40px}
+  .contact-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:50px;padding-bottom:90px;border-bottom:1px solid var(--line)}
+  .contact h5{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;font-weight:600}
+  .contact p,.contact a{color:rgba(245,239,228,.8);line-height:1.9;font-size:15px}
+  .contact a:hover{color:var(--gold-2)}
+  .hours-open{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .hours-open i{width:8px;height:8px;border-radius:50%;background:#61d08a;box-shadow:0 0 0 4px rgba(97,208,138,.2)}
+  .hours-open.closed i{background:#e26a5a;box-shadow:0 0 0 4px rgba(226,106,90,.2)}
+  .giant{font-family:var(--serif);font-weight:300;font-size:clamp(70px,15.5vw,260px);line-height:.85;letter-spacing:-.03em;text-align:center;padding:60px 0 50px;
+    background:linear-gradient(180deg,var(--gold-2),rgba(232,184,106,.08));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .foot-bottom{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.08em;flex-wrap:wrap;gap:10px}
+
+  .wa{position:fixed;right:26px;bottom:26px;z-index:90;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;box-shadow:0 10px 30px rgba(37,211,102,.35);transform:scale(0)}
+  .wa svg{width:28px;height:28px}
+
+  /* Responsive */
+  @media (max-width:1180px){.nav-links{display:none}.menu-btn{display:block}}
+  @media (max-width:1000px){
+    .nav-links,.nav .btn{display:none}
+    .menu-btn{display:block}
+    .about-grid,.process-wrap,.calc-box{grid-template-columns:1fr}
+    .process-sticky{position:relative;top:0}
+    .reviews-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:none}
+    .stat{border-bottom:1px solid var(--line)}
+    .contact-grid{grid-template-columns:1fr 1fr}
+    .daybar{left:5vw;right:5vw;width:auto;bottom:3vh}
+    .scroll-cue{display:none}
+    .hero-content{top:110px}
+    .hero p.lead{font-size:15px}
+    .daybar .day-btns,.daybar input,.daybar .gen-bar{display:none}
+    .daybar{padding:14px 18px;right:calc(5vw + 70px)}
+    .daybar-top{margin-bottom:6px}
+    .daybar .time{font-size:26px}
+    .gen{margin-bottom:0}
+    .hero-ctas .btn{padding:13px 22px}
+    .logo{font-size:20px}
+    .nav{padding:20px 6vw}
+    .menu-btn{letter-spacing:.14em;padding-left:10px}
+    .calc-in,.calc-out{padding:40px 28px}
+    .sec{padding:100px 0}
+  }
+  .mobile-menu{position:fixed;inset:0;z-index:99;background:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:0 8vw;gap:18px;clip-path:circle(0% at 100% 0%);pointer-events:none}
+  .mobile-menu a{font-family:var(--serif);font-size:48px;font-weight:300}
+  .mobile-menu.open{pointer-events:auto}
+
+  /* ---------- Quote step form ---------- */
+  .quote{background:radial-gradient(ellipse at 0% 100%,rgba(232,184,106,.12),transparent 55%),var(--ink-2)}
+  .quote-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
+  .quote-side p{color:var(--muted);line-height:1.8;max-width:420px;margin:26px 0 40px}
+  .quote-side ul{list-style:none;display:grid;gap:18px}
+  .quote-side li{display:flex;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);color:rgba(245,239,228,.85)}
+  .quote-side li b{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--gold-2);min-width:26px}
+  .qform{position:relative;border-radius:32px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.04),rgba(255,255,255,.01));padding:48px;overflow:hidden}
+  .qform::before{content:"";position:absolute;width:420px;height:420px;right:-180px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(232,184,106,.18),transparent 65%);pointer-events:none}
+  .q-head{position:relative;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .q-head b{color:var(--gold-2);font-weight:600}
+  .q-bar{position:relative;height:2px;background:rgba(255,255,255,.1);border-radius:2px;margin-bottom:14px}
+  .q-bar i{position:absolute;left:0;top:0;height:100%;width:25%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-2));border-radius:2px}
+  .q-dots{position:relative;display:flex;justify-content:space-between;margin-bottom:40px}
+  .q-dots span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(154,163,181,.55);transition:color .4s}
+  .q-dots span.on{color:var(--gold-2)}
+  .q-step{display:none;position:relative}
+  .q-step.active{display:block}
+  .q-step h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,42px);line-height:1.1;margin-bottom:8px}
+  .q-step .sub{color:var(--muted);font-size:15px;margin-bottom:30px}
+  .q-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .q-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .q-opt{position:relative;cursor:pointer}
+  .q-opt input{position:absolute;opacity:0;pointer-events:none}
+  .q-opt .box{display:flex;flex-direction:column;gap:12px;height:100%;padding:22px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(10,13,20,.35);transition:border-color .3s,background .3s,transform .3s}
+  .q-opt:hover .box{border-color:rgba(232,184,106,.45);transform:translateY(-3px)}
+  .q-opt input:checked + .box{border-color:var(--gold);background:rgba(232,184,106,.1)}
+  .q-opt input:focus-visible + .box{outline:2px solid var(--gold-2);outline-offset:3px}
+  .q-opt svg{width:34px;height:34px}
+  .q-opt b{font-weight:600;font-size:15px}
+  .q-opt small{color:var(--muted);font-size:13px;line-height:1.5}
+  .q-opt .tick{position:absolute;top:16px;right:16px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:11px;color:var(--ink);transition:all .3s}
+  .q-opt input:checked + .box .tick{background:var(--gold);border-color:var(--gold)}
+  .q-opt input:checked + .box .tick::after{content:"✓"}
+  .q-label{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:28px 0 12px}
+  .q-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .q-chip{position:relative;cursor:pointer}
+  .q-chip input{position:absolute;opacity:0;pointer-events:none}
+  .q-chip span{display:inline-block;padding:11px 18px;border-radius:100px;border:1px solid rgba(255,255,255,.15);font-size:14px;transition:all .3s}
+  .q-chip:hover span{border-color:var(--gold)}
+  .q-chip input:checked + span{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .q-chip input:focus-visible + span{outline:2px solid var(--gold-2);outline-offset:2px}
+  .q-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+  .q-fields .full{grid-column:1/-1}
+  .q-field{position:relative}
+  .q-field input,.q-field textarea,.q-field select{width:100%;padding:24px 18px 10px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(10,13,20,.45);color:var(--cream);font:16px var(--sans);outline:none;transition:border-color .3s,background .3s;-webkit-appearance:none;appearance:none}
+  .q-field textarea{min-height:110px;resize:vertical}
+  .q-field select{cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 22px) 26px,calc(100% - 16px) 26px;background-size:6px 6px;background-repeat:no-repeat}
+  .q-field select option{background:var(--ink-2);color:var(--cream)}
+  .q-field label{position:absolute;left:19px;top:17px;font-size:15px;color:var(--muted);pointer-events:none;transition:all .25s}
+  .q-field input:focus,.q-field textarea:focus,.q-field select:focus{border-color:var(--gold);background:rgba(10,13,20,.7)}
+  .q-field input:focus + label,.q-field input:not(:placeholder-shown) + label,.q-field textarea:focus + label,.q-field textarea:not(:placeholder-shown) + label,.q-field select + label{top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2)}
+  .q-field.bad input,.q-field.bad select{border-color:#e26a5a}
+  .q-err{display:block;min-height:20px;margin-top:14px;font-size:13px;color:#f08a7a}
+  .q-nav{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:30px;padding-top:28px;border-top:1px solid var(--line)}
+  .q-back{background:none;border:none;color:var(--muted);font:13px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:12px 0;transition:color .3s}
+  .q-back:hover{color:var(--cream)}
+  .q-back[hidden]{visibility:hidden;display:block}
+  .q-summary{display:grid;gap:10px;margin-top:6px;padding:20px 22px;border-radius:18px;background:rgba(10,13,20,.45);border:1px solid rgba(255,255,255,.08);font-size:14px}
+  .q-summary div{display:flex;justify-content:space-between;gap:20px}
+  .q-summary span{color:var(--muted)}
+  .q-summary b{font-weight:500;text-align:right}
+  .q-done{text-align:center;padding:30px 0 10px}
+  .q-done .sunburst{width:110px;height:110px;margin:0 auto 30px;border-radius:50%;background:radial-gradient(circle,#fff6d6,#ffd07a 45%,#ff9a48 80%);box-shadow:0 0 80px 20px rgba(255,170,80,.35);display:grid;place-items:center;color:var(--ink);font-size:40px}
+  .q-done p{color:var(--muted);line-height:1.8;max-width:420px;margin:14px auto 30px}
+  .hp{position:absolute;left:-9999px}
+  @media (max-width:1000px){
+    .quote-grid{grid-template-columns:1fr;gap:50px}
+    .qform{padding:32px 22px}
+    .q-opts,.q-opts.two{grid-template-columns:1fr}
+    .q-fields{grid-template-columns:1fr}
+    .q-dots span{font-size:9px;letter-spacing:.08em}
+  }
+</style>
+</head>
+<body class="loading">
+
+<div class="cursor"></div><div class="cursor-dot"></div>
+
+<!-- Preloader -->
+<div class="preloader">
+  <div>
+    <div class="pre-inner"><div class="pre-sun"></div><div class="pre-line"></div></div>
+    <div style="position:relative;height:40px"><div class="pre-word" style="bottom:auto;top:18px">Optimal Outlet</div></div>
+  </div>
+  <div class="pre-count">0</div>
+</div>
+
+<!-- Nav -->
+<nav class="nav">
+  <a href="#top" class="logo">
+    <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="8" fill="url(#lg)"/>
+      <g stroke="#e8b86a" stroke-width="1.4" stroke-linecap="round">
+        <path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/>
+      </g>
+      <defs><radialGradient id="lg"><stop offset="0" stop-color="#fff3d0"/><stop offset="1" stop-color="#e8b86a"/></radialGradient></defs>
+    </svg>
+    <span>Optimal <b>Outlet</b></span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#process">Process</a><a href="#savings">Savings</a><a href="#reviews">Reviews</a><a href="#quote">Quote</a><a href="#contact">Contact</a>
+  </div>
+  <a href="#quote" class="btn btn-gold magnetic">Get a Quote <span class="arrow">→</span></a>
+  <button class="menu-btn" aria-label="Menu">MENU</button>
+</nav>
+<div class="mobile-menu">
+  <a href="#about">About</a><a href="#services">Services</a><a href="#process">Process</a><a href="#savings">Savings</a><a href="#reviews">Reviews</a><a href="#quote">Get a Quote</a><a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="sun-wrap"><div class="sun-glow"></div><div class="sun-rays"></div><div class="sun"></div></div>
+  <div class="clouds">
+    <div class="cloud" style="width:420px;height:60px;top:22%;left:8%;background:#fff"></div>
+    <div class="cloud" style="width:300px;height:44px;top:30%;left:62%;background:#fff"></div>
+    <div class="cloud" style="width:520px;height:70px;top:14%;left:40%;background:#fff"></div>
+  </div>
+  <div class="horizon-haze"></div>
+
+  <!-- Landscape: Johannesburg ridge + skyline + solar array -->
+  <div class="landscape"><svg viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" id="pg1" stop-color="#2a3a66"/><stop offset="1" stop-color="#0c1226"/>
+      </linearGradient>
+      <linearGradient id="glintGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ffe3a8" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="panelClip"><g id="panelShapes"></g></clipPath>
+    </defs>
+    <path id="ridgeFar" d="M0 230 C120 200 220 215 330 190 C440 165 520 200 640 185 C760 170 860 140 980 165 C1100 190 1180 160 1300 170 C1420 180 1500 160 1600 175 L1600 460 L0 460Z" fill="#1d2140"/>
+    <g id="skyline" fill="#141830">
+      <rect x="1040" y="120" width="34" height="80"/><rect x="1080" y="90" width="26" height="110"/><rect x="1110" y="132" width="40" height="70"/>
+      <rect x="1156" y="70" width="22" height="130"/><path d="M1167 30 L1171 70 L1163 70Z"/><rect x="1162" y="54" width="10" height="16"/>
+      <rect x="1184" y="110" width="30" height="90"/><rect x="1220" y="140" width="46" height="60"/><rect x="1272" y="100" width="24" height="100"/>
+      <rect x="1300" y="126" width="36" height="74"/>
+      <rect x="1215" y="60" width="4" height="60"/><circle cx="1217" cy="58" r="7"/>
+    </g>
+    <path id="ridgeMid" d="M0 290 C160 260 300 280 430 262 C560 244 680 275 820 258 C960 241 1100 268 1240 250 C1380 232 1500 255 1600 245 L1600 460 L0 460Z" fill="#12152b"/>
+    <path id="ground" d="M0 340 C300 320 600 335 900 325 C1200 315 1400 330 1600 322 L1600 460 L0 460Z" fill="#0a0c18"/>
+    <g id="array"></g>
+    <g id="glints" opacity="0"></g>
+  </svg></div>
+
+  <div class="hero-content">
+    <span class="eyebrow hero-fade">Johannesburg · Solar Energy</span>
+    <h1>
+      <span class="line-mask"><span>Harness every</span></span>
+      <span class="line-mask"><span><em>sunrise.</em> Own</span></span>
+      <span class="line-mask"><span>every sunset.</span></span>
+    </h1>
+    <p class="lead hero-fade">Bespoke solar and battery backup systems, engineered for South African homes and businesses — installed cleanly, professionally, and followed up long after the last panel is in place.</p>
+    <div class="hero-ctas hero-fade">
+      <a href="#savings" class="btn btn-gold magnetic">Estimate My Savings <span class="arrow">→</span></a>
+      <a href="#services" class="btn btn-ghost magnetic">Our Services</a>
+    </div>
+    <div class="rating-chip hero-fade"><span class="stars-row">★★★★★</span> 5.0 from 21 Google reviews</div>
+  </div>
+
+  <div class="daybar hero-fade">
+    <div class="daybar-top"><span class="time" id="clock">06:00</span><span class="phase" id="phase">Sunrise</span></div>
+    <div class="gen"><span>Sample 8 kW system</span><span><b id="kw">0.0</b> kW</span></div>
+    <div class="gen-bar"><div class="gen-fill" id="genFill"></div></div>
+    <input type="range" id="daySlider" min="0" max="1000" value="250" aria-label="Time of day" />
+    <div class="day-btns">
+      <button data-t="0.27">Sunrise</button><button data-t="0.5">Noon</button><button data-t="0.76">Sunset</button><button data-auto class="active">Auto</button>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="track"></div>Scroll</div>
+</header>
+
+<!-- Marquee -->
+<div class="marquee"><div class="marquee-track">
+  <span>Residential Solar</span><span>Battery Backup</span><span>Inverter Systems</span><span>Commercial Installations</span><span>Load-shedding Freedom</span><span>Aftercare &amp; Maintenance</span>
+  <span>Residential Solar</span><span>Battery Backup</span><span>Inverter Systems</span><span>Commercial Installations</span><span>Load-shedding Freedom</span><span>Aftercare &amp; Maintenance</span>
+</div></div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <span class="eyebrow reveal">About Optimal Outlet</span>
+    <p class="statement" style="margin-top:40px">We believe power should be <em>quiet, clean and certain.</em> From Franklin Roosevelt Park, we design solar systems that keep the lights on through load-shedding, cut what you pay the grid, and look as considered as the homes they serve.</p>
+
+    <div class="about-grid">
+      <div class="about-visual parallax-box">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <circle class="av-sun" cx="200" cy="250" r="70" fill="#fff1c9" opacity=".95"/>
+          <circle cx="200" cy="250" r="130" fill="#ffd894" opacity=".18"/>
+          <path d="M0 330 L120 270 L230 310 L400 250 L400 500 L0 500Z" fill="#2a2140" opacity=".7"/>
+          <g class="av-roof">
+            <path d="M40 430 L200 330 L360 430Z" fill="#141228"/>
+            <g fill="#1d2b55" stroke="#4d68a8" stroke-width="1">
+              <path d="M95 400 L150 365 L195 365 L140 400Z"/><path d="M145 400 L200 365 L245 365 L190 400Z" transform="translate(5 0)"/>
+              <path d="M200 400 L255 365 L300 365 L245 400Z" transform="translate(10 0)"/>
+            </g>
+            <rect x="40" y="430" width="320" height="70" fill="#0d0b1c"/>
+            <rect x="120" y="450" width="36" height="30" fill="#ffcf7a" opacity=".8"/><rect x="240" y="450" width="36" height="30" fill="#ffcf7a" opacity=".8"/>
+          </g>
+        </svg>
+        <div class="about-badge"><b>5.0★</b><small>Google rating · 21 reviews</small></div>
+      </div>
+      <div class="about-copy">
+        <h3 class="reveal">Clean installations.<br/><em style="color:var(--gold-2)">Real follow-up.</em></h3>
+        <p class="reveal">Our clients talk about the same things again and again: professional crews, tidy workmanship, and a team that calls back a few days later to make sure everything is still running perfectly.</p>
+        <p class="reveal">That's the standard we hold for every system — whether it's a backup inverter for a family home or a full rooftop array for a business.</p>
+        <ul class="ticks">
+          <li class="reveal"><i>01</i><span>Site assessment and system sizing tailored to your usage</span></li>
+          <li class="reveal"><i>02</i><span>Neat, professional installation with quality components</span></li>
+          <li class="reveal"><i>03</i><span>Post-installation check-ins and ongoing support</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES (horizontal pinned) -->
+<section class="services" id="services">
+  <div class="services-pin">
+    <div class="services-top">
+      <h2 class="h2 split">What we <em>build</em></h2>
+      <div class="services-progress"><i></i></div>
+    </div>
+    <div class="h-track">
+      <article class="card">
+        <div><span class="num">01</span>
+          <svg class="icon" viewBox="0 0 74 74" fill="none" stroke="#e8b86a" stroke-width="1.4"><path d="M10 40 L37 18 L64 40"/><path d="M16 35 V62 H58 V35"/><path d="M24 44 L34 36 H48 L38 44Z" fill="rgba(232,184,106,.2)"/><circle cx="58" cy="14" r="6"/></svg>
+          <h3>Residential Solar</h3><p>Rooftop arrays designed around your home's roof, orientation and daily consumption — so your panels work hardest when you need them.</p></div>
+        <div class="tag"><span>Rooftop</span><span>Grid-tied</span><span>Hybrid</span></div>
+      </article>
+      <article class="card">
+        <div><span class="num">02</span>
+          <svg class="icon" viewBox="0 0 74 74" fill="none" stroke="#e8b86a" stroke-width="1.4"><rect x="18" y="14" width="38" height="50" rx="5"/><rect x="30" y="8" width="14" height="6" rx="2"/><path d="M40 24 L30 40 H40 L34 54 L46 36 H36Z" fill="rgba(232,184,106,.25)"/></svg>
+          <h3>Battery Backup</h3><p>Lithium storage that switches over seamlessly when the grid goes down. Load-shedding becomes something you read about, not live through.</p></div>
+        <div class="tag"><span>Lithium</span><span>Seamless switchover</span></div>
+      </article>
+      <article class="card">
+        <div><span class="num">03</span>
+          <svg class="icon" viewBox="0 0 74 74" fill="none" stroke="#e8b86a" stroke-width="1.4"><rect x="14" y="12" width="46" height="50" rx="4"/><circle cx="37" cy="30" r="9"/><path d="M22 50 H52 M22 56 H40"/></svg>
+          <h3>Inverter Systems</h3><p>Correctly sized hybrid inverters that manage solar, battery and grid intelligently — with monitoring so you can see every kilowatt.</p></div>
+        <div class="tag"><span>Hybrid</span><span>App monitoring</span></div>
+      </article>
+      <article class="card">
+        <div><span class="num">04</span>
+          <svg class="icon" viewBox="0 0 74 74" fill="none" stroke="#e8b86a" stroke-width="1.4"><rect x="10" y="22" width="22" height="42"/><rect x="36" y="10" width="28" height="54"/><path d="M42 18h6M52 18h6M42 28h6M52 28h6M42 38h6M52 38h6M16 30h10M16 40h10"/></svg>
+          <h3>Commercial Solar</h3><p>Scalable installations for offices, retail and light industry, built to reduce operating costs and protect trading hours.</p></div>
+        <div class="tag"><span>Offices</span><span>Retail</span><span>Industrial</span></div>
+      </article>
+      <article class="card">
+        <div><span class="num">05</span>
+          <svg class="icon" viewBox="0 0 74 74" fill="none" stroke="#e8b86a" stroke-width="1.4"><circle cx="37" cy="37" r="24"/><path d="M37 22 V37 L47 44"/><path d="M14 20 L8 14 M60 20 L66 14"/></svg>
+          <h3>Maintenance &amp; Aftercare</h3><p>Follow-up visits, system health checks and panel cleaning to keep performance at its peak for years to come.</p></div>
+        <div class="tag"><span>Check-ins</span><span>Repairs</span><span>Cleaning</span></div>
+      </article>
+      <article class="card end">
+        <h3>Ready to go off the grid?</h3>
+        <p>Tell us about your property and we'll design a system that fits.</p>
+        <a href="tel:+27785197037" class="btn btn-dark magnetic" style="align-self:flex-start">Call +27 78 519 7037</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec" id="process">
+  <div class="wrap process-wrap">
+    <div class="process-sticky">
+      <span class="eyebrow reveal">The Process</span>
+      <h2 class="h2 split" style="margin:30px 0 28px">From first call to <em>first sunrise.</em></h2>
+      <p class="reveal" style="color:var(--muted);line-height:1.8;max-width:420px">A clear, considered path — no surprises, no mess, and a team that stays with you after switch-on.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-line"><svg viewBox="0 0 2 1000" preserveAspectRatio="none"><line x1="1" y1="0" x2="1" y2="1000" stroke="rgba(232,184,106,.18)" stroke-width="2"/><line id="procLine" x1="1" y1="0" x2="1" y2="1000" stroke="#e8b86a" stroke-width="2" stroke-dasharray="1000" stroke-dashoffset="1000"/></svg></div>
+      <div class="step"><span class="dot"></span><small>Step 01</small><h4>Consultation</h4><p>We learn how you use energy, review your bills and understand what matters most — savings, backup, or both.</p></div>
+      <div class="step"><span class="dot"></span><small>Step 02</small><h4>Site Assessment</h4><p>Roof, orientation, shading and distribution board — measured properly so the design fits reality.</p></div>
+      <div class="step"><span class="dot"></span><small>Step 03</small><h4>Custom Design</h4><p>A tailored system and transparent quote: panels, inverter and storage sized precisely to your needs.</p></div>
+      <div class="step"><span class="dot"></span><small>Step 04</small><h4>Clean Installation</h4><p>Professional crews, tidy cabling, minimal disruption — and a full walkthrough of your new system.</p></div>
+      <div class="step"><span class="dot"></span><small>Step 05</small><h4>Follow-up &amp; Support</h4><p>We check back within days to make sure everything is performing, and remain on call long after.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="wrap" style="padding-bottom:150px">
+  <div class="stats">
+    <div class="stat"><b><span class="count" data-to="5" data-dec="1">0</span>★</b><span>Google rating</span></div>
+    <div class="stat"><b><span class="count" data-to="21">0</span></b><span>Five-star reviews</span></div>
+    <div class="stat"><b><span class="count" data-to="100">0</span>%</b><span>Recommend us</span></div>
+    <div class="stat"><b><span class="count" data-to="24">0</span>/7</b><span>Power, day &amp; night</span></div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="sec calc" id="savings">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 split">See what the sun<br/>could <em>save you.</em></h2>
+      <p class="reveal">Move the sliders for an instant, indicative estimate. For an accurate figure, we'll assess your property and usage in person.</p>
+    </div>
+    <div class="calc-box reveal-up">
+      <div class="calc-in">
+        <div class="field"><label>Monthly electricity bill <b id="billOut">R 3,500</b></label><input type="range" id="bill" min="800" max="20000" step="100" value="3500"/></div>
+        <div class="field"><label>Daytime usage share <b id="dayOut">55%</b></label><input type="range" id="dayShare" min="20" max="90" value="55"/></div>
+        <div class="field"><label>Property type</label>
+          <div class="seg" id="ptype"><button class="active" data-v="1">Home</button><button data-v="1.08">Business</button><button data-v="0.95">Estate / Complex</button></div>
+        </div>
+        <div class="field" style="margin-bottom:0"><label>Battery backup</label>
+          <div class="seg" id="battery"><button data-v="0">None</button><button class="active" data-v="1">Essential loads</button><button data-v="2">Whole home</button></div>
+        </div>
+      </div>
+      <div class="calc-out">
+        <div class="out-row"><small>Indicative monthly saving</small><b id="sMonth">R 0</b></div>
+        <div class="out-row"><small>Indicative yearly saving</small><b id="sYear">R 0</b></div>
+        <div class="out-row"><small>Suggested system size</small><b id="sSize">0 kW</b></div>
+        <div class="out-row" style="border:none"><small>Backup during outages</small><b id="sBackup" style="font-size:36px">—</b></div>
+        <p class="out-note">Illustrative only, based on typical Gauteng sun hours and tariffs. Actual savings depend on your roof, usage and equipment — contact Optimal Outlet for a tailored quote.</p>
+        <a href="#quote" class="btn btn-gold magnetic" style="margin-top:26px;position:relative">Get my real quote <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 split">Words from<br/><em>our clients.</em></h2>
+      <div class="big-rating reveal"><b>5.0</b><div><span class="stars-row" style="font-size:20px">★★★★★</span><br/>Average from 21 reviews<br/>on Google</div></div>
+    </div>
+    <div class="reviews-grid">
+      <article class="review tilt"><div class="q">“</div><p>The service was great. Work quality was great. Can't complain. Would definitely recommend.</p>
+        <div class="who"><span class="avatar">DA</span><div><b>Duri Ali</b><small>Google review</small></div></div></article>
+      <article class="review tilt"><div class="q">“</div><p>Very professional and clean installations — enjoying solar power now. Would recommend Optimal Outlet to anyone who'd like solar.</p>
+        <div class="who"><span class="avatar">KM</span><div><b>Klaus Makaneta</b><small>Google review</small></div></div></article>
+      <article class="review tilt"><div class="q">“</div><p>They offer good service, and they also follow up after a couple of days to check if all is still in order.</p>
+        <div class="who"><span class="avatar">KM</span><div><b>Karabo Makete</b><small>Google review</small></div></div></article>
+    </div>
+  </div>
+</section>
+
+
+<!-- QUOTE (step form) -->
+<section class="sec quote" id="quote">
+  <div class="wrap quote-grid">
+    <div class="quote-side">
+      <span class="eyebrow reveal">Get a Quote</span>
+      <h2 class="h2 split" style="margin-top:30px">Your system,<br/><em>designed for you.</em></h2>
+      <p class="reveal">Answer a few quick questions and our team will come back to you with a tailored recommendation and an obligation-free quote.</p>
+      <ul>
+        <li class="reveal"><b>✦</b>Takes under 2 minutes</li>
+        <li class="reveal"><b>✦</b>No obligation, no pressure</li>
+        <li class="reveal"><b>✦</b>Prefer to talk? Call +27 78 519 7037</li>
+      </ul>
+    </div>
+
+    <form class="qform reveal-up" id="qform" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="quote" />
+      <p class="hp"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+      <div class="q-head"><span>Step <b id="qNum">1</b> of 4</span><span id="qTitle">Property</span></div>
+      <div class="q-bar"><i id="qBar"></i></div>
+      <div class="q-dots"><span class="on">Property</span><span>Needs</span><span>Details</span><span>Contact</span></div>
+
+      <!-- Step 1 -->
+      <div class="q-step active" data-step="1" data-title="Property">
+        <h3>What kind of property?</h3>
+        <p class="sub">This helps us size the right system.</p>
+        <div class="q-opts">
+          <label class="q-opt"><input type="radio" name="property" value="Home" /><div class="box"><span class="tick"></span><svg viewBox="0 0 34 34" fill="none" stroke="#e8b86a" stroke-width="1.4"><path d="M5 16 L17 6 L29 16"/><path d="M8 14 V28 H26 V14"/><rect x="14" y="20" width="6" height="8"/></svg><b>Home</b><small>House, townhouse or cluster</small></div></label>
+          <label class="q-opt"><input type="radio" name="property" value="Business" /><div class="box"><span class="tick"></span><svg viewBox="0 0 34 34" fill="none" stroke="#e8b86a" stroke-width="1.4"><rect x="5" y="12" width="10" height="17"/><rect x="15" y="5" width="14" height="24"/><path d="M19 10h2M24 10h2M19 15h2M24 15h2M19 20h2M24 20h2M8 17h4M8 22h4"/></svg><b>Business</b><small>Office, retail or industrial</small></div></label>
+          <label class="q-opt"><input type="radio" name="property" value="Estate / Complex" /><div class="box"><span class="tick"></span><svg viewBox="0 0 34 34" fill="none" stroke="#e8b86a" stroke-width="1.4"><path d="M3 18 L10 12 L17 18"/><path d="M5 17 V28 H15 V17"/><path d="M17 18 L24 12 L31 18"/><path d="M19 17 V28 H29 V17"/></svg><b>Estate / Complex</b><small>Multiple units or a farm</small></div></label>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="q-step" data-step="2" data-title="Needs">
+        <h3>What are you looking for?</h3>
+        <p class="sub">Select everything that applies.</p>
+        <div class="q-opts two">
+          <label class="q-opt"><input type="checkbox" name="services" value="Solar panels" /><div class="box"><span class="tick"></span><b>Solar panels</b><small>Cut what you pay the grid</small></div></label>
+          <label class="q-opt"><input type="checkbox" name="services" value="Battery backup" /><div class="box"><span class="tick"></span><b>Battery backup</b><small>Power through load-shedding</small></div></label>
+          <label class="q-opt"><input type="checkbox" name="services" value="Inverter" /><div class="box"><span class="tick"></span><b>Inverter</b><small>New or upgraded inverter</small></div></label>
+          <label class="q-opt"><input type="checkbox" name="services" value="Maintenance / repair" /><div class="box"><span class="tick"></span><b>Maintenance / repair</b><small>For an existing system</small></div></label>
+        </div>
+        <span class="q-label">Average monthly electricity bill</span>
+        <div class="q-chips" id="qBill">
+          <label class="q-chip"><input type="radio" name="bill" value="Under R1,500" /><span>Under R1,500</span></label>
+          <label class="q-chip"><input type="radio" name="bill" value="R1,500 – R3,000" /><span>R1,500 – R3,000</span></label>
+          <label class="q-chip"><input type="radio" name="bill" value="R3,000 – R6,000" /><span>R3,000 – R6,000</span></label>
+          <label class="q-chip"><input type="radio" name="bill" value="R6,000 – R12,000" /><span>R6,000 – R12,000</span></label>
+          <label class="q-chip"><input type="radio" name="bill" value="Over R12,000" /><span>Over R12,000</span></label>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="q-step" data-step="3" data-title="Details">
+        <h3>Tell us about the site.</h3>
+        <p class="sub">Rough answers are fine — we'll confirm on our visit.</p>
+        <div class="q-fields">
+          <div class="q-field"><select id="qRoof" name="roof" required><option value="">Choose…</option><option>Tiled</option><option>IBR / corrugated metal</option><option>Flat / concrete</option><option>Ground mount</option><option>Not sure</option></select><label for="qRoof">Roof type</label></div>
+          <div class="q-field"><select id="qWhen" name="timeline" required><option value="">Choose…</option><option>As soon as possible</option><option>Within 1 month</option><option>1 – 3 months</option><option>Just researching</option></select><label for="qWhen">When do you want it installed?</label></div>
+          <div class="q-field full"><input id="qArea" name="area" placeholder=" " required autocomplete="address-level2" /><label for="qArea">Suburb / area</label></div>
+        </div>
+        <span class="q-label">Backup priority</span>
+        <div class="q-chips">
+          <label class="q-chip"><input type="radio" name="backup" value="Essentials only" checked /><span>Essentials only</span></label>
+          <label class="q-chip"><input type="radio" name="backup" value="Most of the property" /><span>Most of the property</span></label>
+          <label class="q-chip"><input type="radio" name="backup" value="Everything, fully off-grid" /><span>Everything, fully off-grid</span></label>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="q-step" data-step="4" data-title="Contact">
+        <h3>Where should we send it?</h3>
+        <p class="sub">We'll get back to you within one business day.</p>
+        <div class="q-fields">
+          <div class="q-field"><input id="qName" name="name" placeholder=" " required autocomplete="name" /><label for="qName">Full name</label></div>
+          <div class="q-field"><input id="qPhone" name="phone" type="tel" placeholder=" " required autocomplete="tel" /><label for="qPhone">Phone number</label></div>
+          <div class="q-field full"><input id="qEmail" name="email" type="email" placeholder=" " required autocomplete="email" /><label for="qEmail">Email address</label></div>
+          <div class="q-field full"><textarea id="qMsg" name="message" placeholder=" "></textarea><label for="qMsg">Anything else? (optional)</label></div>
+        </div>
+        <span class="q-label">Preferred contact</span>
+        <div class="q-chips">
+          <label class="q-chip"><input type="radio" name="contact_pref" value="Phone call" checked /><span>Phone call</span></label>
+          <label class="q-chip"><input type="radio" name="contact_pref" value="WhatsApp" /><span>WhatsApp</span></label>
+          <label class="q-chip"><input type="radio" name="contact_pref" value="Email" /><span>Email</span></label>
+        </div>
+        <span class="q-label">Your request</span>
+        <div class="q-summary" id="qSummary"></div>
+      </div>
+
+      <!-- Done -->
+      <div class="q-step" data-step="5" data-title="Sent">
+        <div class="q-done">
+          <div class="sunburst">✓</div>
+          <h3>Thank you, <span id="qDoneName"></span>.</h3>
+          <p>Your request is with the Optimal Outlet team. We'll be in touch shortly to talk through your system and arrange a site visit.</p>
+          <a href="https://wa.me/27785197037" id="qWa" target="_blank" rel="noopener" class="btn btn-ghost magnetic">Chat on WhatsApp</a>
+        </div>
+      </div>
+
+      <span class="q-err" id="qErr" role="alert"></span>
+      <div class="q-nav" id="qNav">
+        <button type="button" class="q-back" id="qBack" hidden>← Back</button>
+        <button type="button" class="btn btn-gold magnetic" id="qNext">Continue <span class="arrow">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-sun"></div>
+  <div class="cta-inner wrap">
+    <span class="eyebrow reveal" style="justify-content:center">Your next chapter</span>
+    <h2 class="split" style="margin-top:30px">Let the sun<br/><em>pay the bills.</em></h2>
+    <p class="reveal">Speak to Optimal Outlet today for an obligation-free consultation and a system designed around your life.</p>
+    <div class="cta-actions reveal">
+      <a href="#quote" class="btn btn-dark magnetic">Get a Free Quote <span class="arrow">→</span></a>
+      <a href="tel:+27785197037" class="btn btn-ghost magnetic" style="border-color:rgba(10,13,20,.5);color:var(--ink)">Call +27 78 519 7037</a>
+      <a href="https://wa.me/27785197037" target="_blank" rel="noopener" class="btn btn-ghost magnetic" style="border-color:rgba(10,13,20,.5);color:var(--ink)">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <a href="#top" class="logo" style="margin-bottom:22px"><span>Optimal <b>Outlet</b></span></a>
+        <p style="color:var(--muted);max-width:300px">Premium solar energy and battery backup solutions for Johannesburg homes and businesses.</p>
+      </div>
+      <div class="reveal"><h5>Visit</h5><p>40 Denys Reitz Rd<br/>Franklin Roosevelt Park<br/>Johannesburg, 2195<br/>South Africa</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=40+Denys+Reitz+Rd+Franklin+Roosevelt+Park+Johannesburg" target="_blank" rel="noopener" style="color:var(--gold-2);font-size:13px;letter-spacing:.1em">GET DIRECTIONS →</a></div>
+      <div class="reveal"><h5>Contact</h5><a href="tel:+27785197037">+27 78 519 7037</a><br/><a href="https://optimaloutlet.co.za" target="_blank" rel="noopener">optimaloutlet.co.za</a><br/><a href="https://wa.me/27785197037" target="_blank" rel="noopener">WhatsApp</a></div>
+      <div class="reveal"><h5>Hours</h5><p>Open today until 5 PM</p><span class="hours-open" id="openState"><i></i><span>Open now</span></span></div>
+    </div>
+    <div class="giant">Optimal Outlet</div>
+    <div class="foot-bottom"><span>© <span id="yr"></span> Optimal Outlet. All rights reserved.</span><span>Solar Energy · Johannesburg</span></div>
+  </div>
+</footer>
+
+<a class="wa magnetic" href="https://wa.me/27785197037" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>
+</a>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const lerp = gsap.utils.interpolate;
+
+/* ---------- Smooth scroll ---------- */
+let lenis;
+if (window.Lenis) {
+  lenis = new Lenis({ duration: 1.25, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href'); if (id.length < 2) return;
+  e.preventDefault(); closeMenu();
+  lenis ? lenis.scrollTo(id === '#top' ? 0 : id, { offset: 0 }) : document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+}));
+
+/* ---------- Cursor + magnetic ---------- */
+const cur = $('.cursor'), dot = $('.cursor-dot');
+const cx = gsap.quickTo(cur, 'x', { duration: .45, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: .45, ease: 'power3' });
+window.addEventListener('mousemove', e => { cx(e.clientX); cy(e.clientY); gsap.set(dot, { x: e.clientX, y: e.clientY }); });
+$$('a,button,input,.card').forEach(el => { el.addEventListener('mouseenter', () => cur.classList.add('hover')); el.addEventListener('mouseleave', () => cur.classList.remove('hover')); });
+$$('.magnetic').forEach(el => {
+  el.addEventListener('mousemove', e => { const r = el.getBoundingClientRect(); gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * .3, y: (e.clientY - r.top - r.height / 2) * .4, duration: .4 }); });
+  el.addEventListener('mouseleave', () => gsap.to(el, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1,.4)' }));
+});
+
+/* ---------- Nav ---------- */
+ScrollTrigger.create({ start: 80, onUpdate: s => $('.nav').classList.toggle('scrolled', s.scroll() > 80) });
+const mm = $('.mobile-menu'); let menuOpen = false;
+function closeMenu(){ if(!menuOpen) return; menuOpen=false; mm.classList.remove('open'); gsap.to(mm,{clipPath:'circle(0% at 100% 0%)',duration:.6,ease:'power3.inOut'}); }
+$('.menu-btn').addEventListener('click', () => { menuOpen=!menuOpen; mm.classList.toggle('open',menuOpen);
+  gsap.to(mm,{clipPath:menuOpen?'circle(150% at 100% 0%)':'circle(0% at 100% 0%)',duration:.8,ease:'power3.inOut'});
+  if(menuOpen) gsap.from('.mobile-menu a',{y:40,opacity:0,stagger:.06,delay:.25}); });
+
+/* ================== HERO: DAY CYCLE ================== */
+const hero = $('.hero');
+// stars
+const starsEl = $('.stars');
+for (let i = 0; i < 140; i++) { const s = document.createElement('i'); s.className = 'star';
+  const z = Math.random(); Object.assign(s.style, { left: Math.random() * 100 + '%', top: Math.random() * 62 + '%', width: 1 + z * 2 + 'px', height: 1 + z * 2 + 'px', opacity: .3 + z * .7 });
+  starsEl.appendChild(s); gsap.to(s, { opacity: .15, duration: 1 + Math.random() * 2.5, repeat: -1, yoyo: true, delay: Math.random() * 3 }); }
+
+// solar array
+const arr = $('#array'), glints = $('#glints'), NS = 'http://www.w3.org/2000/svg';
+const panels = [];
+for (let row = 0; row < 2; row++) {
+  for (let i = 0; i < 9; i++) {
+    const w = 120 - row * 10, gap = 14, baseX = 90 + row * 40 + i * (w + gap), baseY = 360 + row * 44, h = 30;
+    const g = document.createElementNS(NS, 'g');
+    const leg = document.createElementNS(NS, 'path');
+    leg.setAttribute('d', `M${baseX + 20} ${baseY + h} V${baseY + h + 26} M${baseX + w - 20} ${baseY + h - 6} V${baseY + h + 26}`);
+    leg.setAttribute('stroke', '#1a1f33'); leg.setAttribute('stroke-width', '3');
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M${baseX} ${baseY + h} L${baseX + 16} ${baseY} L${baseX + w + 16} ${baseY} L${baseX + w} ${baseY + h}Z`);
+    p.setAttribute('fill', 'url(#panelGrad)'); p.setAttribute('stroke', '#3c5390'); p.setAttribute('stroke-width', '1');
+    const cells = document.createElementNS(NS, 'path'); let d = '';
+    for (let c = 1; c < 6; c++) { const x = baseX + (w / 6) * c; d += `M${x} ${baseY + h} L${x + 16} ${baseY}`; }
+    d += `M${baseX + 8} ${baseY + h / 2} L${baseX + w + 8} ${baseY + h / 2}`;
+    cells.setAttribute('d', d); cells.setAttribute('stroke', 'rgba(110,140,210,.35)'); cells.setAttribute('stroke-width', '.8');
+    g.append(leg, p, cells); arr.appendChild(g);
+    const gl = document.createElementNS(NS, 'rect'); gl.setAttribute('x', baseX); gl.setAttribute('y', baseY + 2); gl.setAttribute('width', 40); gl.setAttribute('height', h - 4);
+    gl.setAttribute('fill', 'url(#glintGrad)'); gl.setAttribute('transform', `skewX(-28) translate(${baseY * 0.53},0)`); glints.appendChild(gl);
+    panels.push({ gl, baseX, w });
+  }
+}
+
+// sky keyframes  [t, top, mid, bottom, haze, ridgeFar, ridgeMid, ground]
+const K = [
+  [0.00, '#03050c', '#0a1029', '#151c3b', 'rgba(60,70,140,.15)', '#141834', '#0e1126', '#07080f'],
+  [0.20, '#0d1230', '#2b2a55', '#5b3d63', 'rgba(170,90,110,.35)', '#2a2546', '#181a33', '#0a0c18'],
+  [0.27, '#2a3b74', '#b0627a', '#ffae6b', 'rgba(255,150,80,.65)', '#4a3555', '#231f3c', '#0d0e1c'],
+  [0.36, '#3d7fd0', '#88b8ea', '#f6d7a6', 'rgba(255,220,160,.35)', '#3b4f78', '#263354', '#121a2c'],
+  [0.50, '#2f78d6', '#6fb0f0', '#cfe6fb', 'rgba(255,255,230,.18)', '#405b86', '#2b3b60', '#151e33'],
+  [0.66, '#3a6fc0', '#a7b9d8', '#ffd59a', 'rgba(255,190,110,.4)', '#3f4a72', '#29304f', '#121828'],
+  [0.76, '#2a2f6a', '#c25b6a', '#ff9a4a', 'rgba(255,120,60,.75)', '#4a2f4f', '#26203a', '#0e0d1a'],
+  [0.84, '#120f33', '#3d2553', '#7a3b56', 'rgba(170,70,90,.4)', '#251f3c', '#16152b', '#09090f'],
+  [1.00, '#03050c', '#0a1029', '#151c3b', 'rgba(60,70,140,.15)', '#141834', '#0e1126', '#07080f'],
+];
+function sample(t, idx) {
+  for (let i = 0; i < K.length - 1; i++) if (t >= K[i][0] && t <= K[i + 1][0]) {
+    const p = (t - K[i][0]) / (K[i + 1][0] - K[i][0]); return lerp(K[i][idx], K[i + 1][idx], p); }
+  return K[0][idx];
+}
+const sunWrap = $('.sun-wrap'), moon = $('.moon'), clouds = $$('.cloud');
+const st = { t: 0.25 };
+function phaseName(t){ if(t<.2||t>.86) return 'Night'; if(t<.3) return 'Sunrise'; if(t<.42) return 'Morning'; if(t<.58) return 'Midday'; if(t<.7) return 'Afternoon'; if(t<.8) return 'Sunset'; return 'Dusk'; }
+function render() {
+  const t = st.t, W = hero.clientWidth, H = hero.clientHeight, horizon = H * 0.7;
+  hero.style.setProperty('--sky-top', sample(t, 1)); hero.style.setProperty('--sky-mid', sample(t, 2)); hero.style.setProperty('--sky-bot', sample(t, 3));
+  hero.style.setProperty('--haze', sample(t, 4));
+  $('#ridgeFar').setAttribute('fill', sample(t, 5)); $('#ridgeMid').setAttribute('fill', sample(t, 6)); $('#ground').setAttribute('fill', sample(t, 7));
+  $('#skyline').setAttribute('fill', sample(t, 6));
+  // sun from t=.22 to .80
+  const sp = (t - 0.22) / 0.58, ang = sp * Math.PI;
+  const sx = W * (0.08 + 0.84 * sp), sy = horizon - Math.sin(ang) * H * 0.58;
+  const elev = Math.max(0, Math.sin(ang));
+  gsap.set(sunWrap, { x: sx, y: sy, autoAlpha: sp > -0.05 && sp < 1.05 ? 1 : 0 });
+  gsap.set('.sun', { scale: 1 + (1 - elev) * 0.35 });
+  gsap.set('.sun-glow', { opacity: .55 + (1 - elev) * .45, scale: 1 + (1 - elev) * .4 });
+  hero.style.setProperty('--haze-x', (sx / W * 100) + '%');
+  // moon on opposite arc
+  let mt = t < 0.22 ? t + 1 : t; const mp = (mt - 0.8) / 0.42, mang = mp * Math.PI;
+  gsap.set(moon, { x: W * (0.1 + 0.8 * mp), y: horizon - Math.sin(mang) * H * 0.5, autoAlpha: mp > 0 && mp < 1 ? 1 : 0 });
+  // stars
+  const night = t < 0.22 ? 1 - Math.max(0, (t - 0.16) / 0.06) : t > 0.8 ? Math.min(1, (t - 0.8) / 0.07) : 0;
+  starsEl.style.opacity = night;
+  clouds.forEach(c => { c.style.background = sample(t, 3); c.style.opacity = .25 + (1 - night) * .35; });
+  // panels + generation
+  const gen = elev > 0 && sp > 0 && sp < 1 ? Math.pow(elev, 1.3) : 0;
+  $('#glints').setAttribute('opacity', gen * 0.9);
+  $('#pg1').setAttribute('stop-color', lerp('#1b2547', '#5b7fd0', gen));
+  panels.forEach(p => p.gl.setAttribute('x', p.baseX + p.w * (0.1 + 0.6 * sp)));
+  $('#kw').textContent = (gen * 8).toFixed(1);
+  $('#genFill').style.width = gen * 100 + '%';
+  const mins = Math.round(t * 1440), hh = String(Math.floor(mins / 60) % 24).padStart(2, '0'), mm2 = String(mins % 60).padStart(2, '0');
+  $('#clock').textContent = `${hh}:${mm2}`; $('#phase').textContent = phaseName(t);
+  if (!dragging) $('#daySlider').value = t * 1000;
+}
+let dragging = false;
+const cycle = gsap.to(st, { t: '+=1', duration: 40, ease: 'none', repeat: -1, paused: true,
+  modifiers: { t: v => (parseFloat(v) % 1 + 1) % 1 }, onUpdate: render });
+function setAuto(on){ $$('.day-btns button').forEach(b=>b.classList.toggle('active', on && b.hasAttribute('data-auto'))); }
+$$('.day-btns button').forEach(b => b.addEventListener('click', () => {
+  if (b.hasAttribute('data-auto')) { gsap.killTweensOf(st); cycle.invalidate().restart(); setAuto(true); return; }
+  cycle.pause(); gsap.killTweensOf(st);
+  $$('.day-btns button').forEach(x => x.classList.toggle('active', x === b));
+  let target = parseFloat(b.dataset.t);
+  gsap.to(st, { t: target, duration: 3, ease: 'power2.inOut', onUpdate: render });
+}));
+const slider = $('#daySlider');
+slider.addEventListener('input', () => { dragging = true; cycle.pause(); gsap.killTweensOf(st); setAuto(false); st.t = slider.value / 1000; render(); });
+slider.addEventListener('change', () => dragging = false);
+window.addEventListener('resize', render);
+render();
+
+// Hero scroll: sun sets & content drifts as you scroll away
+gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
+  .to('.hero-content', { y: -140, opacity: 0, ease: 'none' }, 0)
+  .to('.landscape', { y: 60, ease: 'none' }, 0)
+  .to('.clouds', { y: 120, ease: 'none' }, 0)
+  .to('.daybar,.scroll-cue', { opacity: 0, ease: 'none' }, 0);
+// mouse parallax
+hero.addEventListener('mousemove', e => { const rx = e.clientX / innerWidth - .5, ry = e.clientY / innerHeight - .5;
+  gsap.to('.clouds', { x: rx * 40, duration: 1.2 }); gsap.to('#ridgeFar', { x: rx * -14, duration: 1.2 }); gsap.to('#skyline', { x: rx * -20, duration: 1.2 });
+  gsap.to('.hero-content', { x: rx * -16, duration: 1.4 }); });
+
+/* ---------- Preloader → intro ---------- */
+const counter = { v: 0 };
+const pre = gsap.timeline();
+pre.to('.pre-sun', { bottom: 30, duration: 1.8, ease: 'power2.out' })
+   .to(counter, { v: 100, duration: 1.8, ease: 'power2.out', onUpdate: () => $('.pre-count').textContent = Math.round(counter.v) }, 0)
+   .from('.pre-word', { opacity: 0, letterSpacing: '1.2em', duration: 1.2 }, .3)
+   .to('.preloader', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'power4.inOut' }, '+=.2')
+   .add(() => { document.body.classList.remove('loading'); lenis && lenis.start(); cycle.play(); })
+   .from('.hero h1 .line-mask>span', { yPercent: 110, duration: 1.3, stagger: .12, ease: 'power4.out' }, '-=.5')
+   .from('.hero-fade', { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'power3.out' }, '-=1')
+   .from('.nav', { y: -30, opacity: 0, duration: 1 }, '-=1')
+   .from('.landscape', { yPercent: 25, duration: 1.6, ease: 'power3.out' }, '-=1.6')
+   .to('.wa', { scale: 1, duration: .8, ease: 'back.out(2)' }, '-=.6');
+pre.set('.preloader', { display: 'none' });
+
+/* ================== SCROLL SECTIONS ================== */
+// marquee
+gsap.to('.marquee-track', { xPercent: -50, duration: 30, ease: 'none', repeat: -1 });
+ScrollTrigger.create({ trigger: '.marquee', start: 'top bottom', end: 'bottom top',
+  onUpdate: s => gsap.to('.marquee-track', { timeScale: 1 + Math.abs(s.getVelocity() / 300), duration: .2 }) });
+
+// split headings into words
+$$('.split').forEach(el => {
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { frag.append(' '); return; }
+        const o = document.createElement('span'); o.className = 'word'; const i = document.createElement('span'); i.textContent = w; o.append(i); frag.append(o); });
+      n.replaceWith(frag); }
+    else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+  });
+  walk(el);
+  gsap.from(el.querySelectorAll('.word>span'), { yPercent: 115, rotate: 4, duration: 1.2, stagger: .06, ease: 'power4.out',
+    scrollTrigger: { trigger: el, start: 'top 85%' } });
+});
+
+// generic reveals
+$$('.reveal').forEach(el => gsap.from(el, { y: 50, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+$$('.reveal-up').forEach(el => gsap.from(el, { y: 120, opacity: 0, scale: .96, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } }));
+
+// statement word highlight on scrub
+const stmt = $('.statement');
+(() => { const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { frag.append(' '); return; } const s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.append(s); });
+      n.replaceWith(frag); } else if (n.nodeType === 1) walk(n); });
+  walk(stmt);
+  gsap.to(stmt.querySelectorAll('.w'), { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: stmt, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+})();
+
+// about visual
+gsap.fromTo('.about-visual', { clipPath: 'inset(30% 20% 30% 20% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'power2.out',
+  scrollTrigger: { trigger: '.about-visual', start: 'top 90%', end: 'top 30%', scrub: 1 } });
+gsap.fromTo('.av-sun', { attr: { cy: 380 } }, { attr: { cy: 190 }, ease: 'none', scrollTrigger: { trigger: '.about-visual', start: 'top bottom', end: 'bottom top', scrub: true } });
+gsap.to('.av-roof', { y: -30, ease: 'none', scrollTrigger: { trigger: '.about-visual', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+// services horizontal scroll
+const track = $('.h-track');
+const hs = gsap.to(track, { x: () => -(track.scrollWidth - innerWidth + innerWidth * 0.05), ease: 'none',
+  scrollTrigger: { trigger: '.services', start: 'top top', end: () => '+=' + (track.scrollWidth - innerWidth), pin: true, scrub: 1, invalidateOnRefresh: true,
+    onUpdate: s => gsap.set('.services-progress i', { width: s.progress * 100 + '%' }) } });
+$$('.card').forEach(c => gsap.from(c.querySelectorAll('.icon,h3,p,.tag'), { y: 40, opacity: 0, stagger: .08, duration: .9, ease: 'power3.out',
+  scrollTrigger: { trigger: c, containerAnimation: hs, start: 'left 85%' } }));
+
+// process line + steps
+gsap.to('#procLine', { attr: { 'stroke-dashoffset': 0 }, ease: 'none', scrollTrigger: { trigger: '.process-steps', start: 'top 60%', end: 'bottom 60%', scrub: true } });
+$$('.step').forEach(s => {
+  ScrollTrigger.create({ trigger: s, start: 'top 62%', onEnter: () => s.classList.add('on'), onLeaveBack: () => s.classList.remove('on') });
+  gsap.from(s.querySelectorAll('small,h4,p'), { x: 40, opacity: 0, stagger: .1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 80%' } });
+});
+
+// counters
+$$('.count').forEach(c => { const to = +c.dataset.to, dec = +(c.dataset.dec || 0), o = { v: 0 };
+  gsap.to(o, { v: to, duration: 2.2, ease: 'power2.out', scrollTrigger: { trigger: c, start: 'top 90%' }, onUpdate: () => c.textContent = o.v.toFixed(dec) }); });
+gsap.from('.stat', { y: 60, opacity: 0, stagger: .12, duration: 1, scrollTrigger: { trigger: '.stats', start: 'top 85%' } });
+
+// reviews stagger + tilt
+gsap.from('.review', { y: 100, opacity: 0, rotateX: -12, stagger: .15, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: '.reviews-grid', start: 'top 85%' } });
+$$('.tilt').forEach(el => {
+  el.addEventListener('mousemove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    gsap.to(el, { rotateY: x * 10, rotateX: -y * 10, transformPerspective: 900, duration: .5 }); });
+  el.addEventListener('mouseleave', () => gsap.to(el, { rotateY: 0, rotateX: 0, duration: .8, ease: 'power3.out' }));
+});
+
+// CTA sun rises on scroll
+gsap.fromTo('.cta-sun', { y: 200, scale: .8 }, { y: -40, scale: 1.1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+// giant footer text
+gsap.from('.giant', { yPercent: 40, opacity: 0, duration: 1.5, ease: 'power3.out', scrollTrigger: { trigger: '.giant', start: 'top 95%' } });
+
+/* ---------- Savings calculator (indicative) ---------- */
+let ptypeV = 1, battV = 1;
+const fmt = n => 'R ' + Math.round(n).toLocaleString('en-ZA').replace(/ /g, ',');
+const outs = { m: { v: 0 }, y: { v: 0 }, k: { v: 0 } };
+function calc() {
+  const bill = +$('#bill').value, day = +$('#dayShare').value / 100;
+  $('#billOut').textContent = fmt(bill); $('#dayOut').textContent = Math.round(day * 100) + '%';
+  const coverage = Math.min(0.85, (day * 0.9 + battV * 0.12)) * ptypeV;
+  const monthly = bill * coverage, kwh = bill / 3.2;               // ~R3.20/kWh blended
+  const size = Math.max(3, Math.round((kwh / 30 / 5.2) * 1.15 * 2) / 2);  // ~5.2 peak sun hours
+  gsap.to(outs.m, { v: monthly, duration: .6, onUpdate: () => $('#sMonth').textContent = fmt(outs.m.v) });
+  gsap.to(outs.y, { v: monthly * 12, duration: .6, onUpdate: () => $('#sYear').textContent = fmt(outs.y.v) });
+  gsap.to(outs.k, { v: size, duration: .6, onUpdate: () => $('#sSize').textContent = outs.k.v.toFixed(1) + ' kW' });
+  $('#sBackup').textContent = ['Grid-tied only', 'Lights, Wi-Fi, TV, fridge', 'Entire property'][battV];
+}
+['#bill', '#dayShare'].forEach(s => $(s).addEventListener('input', calc));
+[['#ptype', v => ptypeV = v], ['#battery', v => battV = v]].forEach(([s, set]) => $$(s + ' button').forEach(b => b.addEventListener('click', () => {
+  $$(s + ' button').forEach(x => x.classList.remove('active')); b.classList.add('active'); set(+b.dataset.v); calc(); })));
+ScrollTrigger.create({ trigger: '#savings', start: 'top 70%', once: true, onEnter: calc });
+
+
+/* ---------- Quote step form ---------- */
+(() => {
+  const form = $('#qform'), steps = $$('.q-step'), dots = $$('.q-dots span');
+  const next = $('#qNext'), back = $('#qBack'), err = $('#qErr');
+  let cur = 1; const LAST = 4;
+  const val = n => { const els = form.querySelectorAll(`[name="${n}"]`);
+    if (els[0] && (els[0].type === 'radio' || els[0].type === 'checkbox')) return [...els].filter(e => e.checked).map(e => e.value).join(', ');
+    return (els[0]?.value || '').trim(); };
+  const bad = (id, on) => $(id).closest('.q-field').classList.toggle('bad', on);
+  function check(n) {
+    $$('.q-field.bad').forEach(f => f.classList.remove('bad'));
+    if (n === 1 && !val('property')) return 'Please choose a property type.';
+    if (n === 2 && !val('services')) return 'Please select at least one option.';
+    if (n === 2 && !val('bill')) return 'Please choose your approximate monthly bill.';
+    if (n === 3) { const m = ['#qRoof', '#qWhen', '#qArea'].filter(i => !$(i).value.trim()); m.forEach(i => bad(i, true)); if (m.length) return 'Please complete the highlighted fields.'; }
+    if (n === 4) {
+      const m = []; if (!val('name')) m.push('#qName');
+      if (val('phone').replace(/\D/g, '').length < 9) m.push('#qPhone');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) m.push('#qEmail');
+      m.forEach(i => bad(i, true)); if (m.length) return 'Please enter a valid name, phone number and email.';
+    }
+    return '';
+  }
+  function summary() {
+    const rows = [['Property', val('property')], ['Looking for', val('services')], ['Monthly bill', val('bill')], ['Roof', val('roof')], ['Timeline', val('timeline')], ['Area', val('area')], ['Backup', val('backup')]];
+    const box = $('#qSummary'); box.textContent = '';
+    rows.forEach(([k, v]) => { const d = document.createElement('div'), a = document.createElement('span'), b = document.createElement('b'); a.textContent = k; b.textContent = v || '—'; d.append(a, b); box.append(d); });
+  }
+  function go(n, dir) {
+    const from = steps[cur - 1], to = steps[n - 1];
+    gsap.to(from, { x: -40 * dir, opacity: 0, duration: .3, ease: 'power2.in', onComplete: () => {
+      from.classList.remove('active'); gsap.set(from, { x: 0, opacity: 1 });
+      to.classList.add('active');
+      gsap.fromTo(to, { x: 40 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: .5, ease: 'power3.out' });
+      gsap.from(to.querySelectorAll('.q-opt,.q-field,.q-chip,.q-summary'), { y: 18, opacity: 0, stagger: .04, duration: .5, ease: 'power3.out', delay: .05 });
+      ScrollTrigger.refresh();
+    } });
+    cur = n;
+    const shown = Math.min(n, LAST);
+    $('#qNum').textContent = shown; $('#qTitle').textContent = to.dataset.title;
+    gsap.to('#qBar', { width: (n > LAST ? 100 : shown / LAST * 100) + '%', duration: .6, ease: 'power3.out' });
+    dots.forEach((d, i) => d.classList.toggle('on', i < shown));
+    back.hidden = n === 1 || n > LAST;
+    next.innerHTML = n === LAST ? 'Send request <span class="arrow">→</span>' : 'Continue <span class="arrow">→</span>';
+    $('#qNav').style.display = n > LAST ? 'none' : '';
+    if (n === LAST) summary();
+    err.textContent = '';
+    const top = form.getBoundingClientRect().top;
+    if (top < 0) lenis ? lenis.scrollTo(form, { offset: -110 }) : form.scrollIntoView({ behavior: 'smooth' });
+  }
+  // auto-advance on step 1 selection
+  form.querySelectorAll('[name="property"]').forEach(r => r.addEventListener('change', () => { if (cur === 1) setTimeout(() => go(2, 1), 350); }));
+  form.addEventListener('input', () => { err.textContent = ''; });
+  next.addEventListener('click', async () => {
+    const e = check(cur); if (e) { err.textContent = e; gsap.fromTo(form, { x: -8 }, { x: 0, duration: .5, ease: 'elastic.out(1,.3)' }); return; }
+    if (cur < LAST) return go(cur + 1, 1);
+    // submit
+    next.disabled = true; next.textContent = 'Sending…';
+    const data = new URLSearchParams(new FormData(form));
+    const msg = `Hi Optimal Outlet, I'd like a quote.\n` +
+      [['Name', 'name'], ['Phone', 'phone'], ['Email', 'email'], ['Property', 'property'], ['Looking for', 'services'], ['Monthly bill', 'bill'], ['Roof', 'roof'], ['Timeline', 'timeline'], ['Area', 'area'], ['Backup', 'backup'], ['Contact via', 'contact_pref'], ['Notes', 'message']]
+        .filter(([, n]) => val(n)).map(([k, n]) => `${k}: ${val(n)}`).join('\n');
+    $('#qWa').href = 'https://wa.me/27785197037?text=' + encodeURIComponent(msg);
+    let ok = false;
+    try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() }); ok = r.ok && !(await r.text()).includes('id="qform"'); } catch (_) {} // a host that just returns this page hasn't stored the form
+    next.disabled = false;
+    $('#qDoneName').textContent = val('name').split(' ')[0];
+    if (!ok) { // no form backend available: hand off to WhatsApp with everything pre-filled
+      $('#qWa').textContent = 'Send via WhatsApp';
+      $('.q-done p').textContent = "Tap below to send your details to our team on WhatsApp — everything is already filled in.";
+    }
+    go(5, 1);
+    gsap.from('.q-done .sunburst', { scale: 0, rotate: -90, duration: 1, ease: 'back.out(2)', delay: .35 });
+  });
+  back.addEventListener('click', () => cur > 1 && go(cur - 1, -1));
+  // carry the calculator's bill into the form
+  $('#bill').addEventListener('change', () => { const b = +$('#bill').value;
+    const v = b < 1500 ? 0 : b < 3000 ? 1 : b < 6000 ? 2 : b < 12000 ? 3 : 4; $$('#qBill input')[v].checked = true; });
+})();
+
+/* ---------- Open/closed (Johannesburg time, Mon–Fri 8–5 assumed) ---------- */
+(() => { const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Johannesburg' }));
+  const h = now.getHours() + now.getMinutes() / 60, d = now.getDay(), open = d >= 1 && d <= 5 && h >= 8 && h < 17;
+  const el = $('#openState'); el.classList.toggle('closed', !open); el.querySelector('span').textContent = open ? 'Open now' : 'Closed now';
+  $('#yr').textContent = now.getFullYear(); })();
+
+window.addEventListener('load', () => ScrollTrigger.refresh());
+</script>
+</body>
+</html>
